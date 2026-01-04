@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nature Calendar · Year Wheel</title>
+
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/year-wheel.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>Nature Calendar</h1>
+    <div class="subtitle">Seasonal OS · Warsaw · Solar & Lunar Rhythm</div>
+  </header>
+
+  <section class="year-wheel-container">
+    <!-- Outer year wheel (canvas) -->
+    <canvas id="yearWheelCanvas"></canvas>
+
+    <!-- Inner seasonal wheel overlay (SVG) -->
+    <svg id="calendarSvg" viewBox="-220 -220 440 440" class="season-overlay">
+      <g id="periodShading"></g>
+      <g id="seasonalHalo"></g>
+      <g id="sunArcs"></g>
+      <g id="moonArcs"></g>
+      <g id="moonGlyphs"></g>
+      <g id="moonriseMoonsetDots"></g>
+      <g id="markers"></g>
+    </svg>
+
+    <!-- Center panel (stays in the middle) -->
+    <div class="center-panel" id="yearCenterPanel">
+      <div class="center-title">Today</div>
+
+      <div id="centerDate">–</div>
+
+      <div id="centerSunrise">Sunrise: –</div>
+      <div id="centerSunset">Sunset: –</div>
+      <div id="centerDayLength">Day length: –</div>
+
+      <div id="centerMoonrise">Moonrise: –</div>
+      <div id="centerMoonset">Moonset: –</div>
+
+      <div id="centerMoonPhase">Moon phase: –</div>
+          </div>
+          
+</div>
+
+  </section>
+
+  <!-- Tooltip for seasonal wheel -->
+  <div class="tooltip" id="tooltip" style="display:none;"></div>
+
+  <!-- Engines -->
+  <script src="assets/js/wheel-engine.js"></script>
+  <script src="assets/js/year-wheel.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Seasonal Wheel</title>
+
+  <!-- Theme + wheel styles -->
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/wheel.css">
+
+  <style>
+    /* Seasonal background is controlled by engine via data-season */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+      background: radial-gradient(circle at top,
+        var(--bg-start),
+        var(--bg-mid),
+        var(--bg-end)
+      );
+      color: var(--fg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      padding: 1.4rem 1rem 0.4rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    header p {
+      margin: 0.3rem 0 0;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+      padding: 0 1rem 2rem;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      width: min(80vmin, 700px);
+      height: min(80vmin, 700px);
+      margin-top: 1rem;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Center panel inside the wheel */
+    .center-panel {
+      width: 100%;
+      height: 100%;
+      color: var(--fg);
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.35;
+      padding: 0.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-family: system-ui, sans-serif;
+    }
+
+    .center-panel strong {
+      font-size: 1rem;
+      color: var(--accent-solar);
+    }
+
+    /* Tooltip (engine-controlled) */
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(5, 8, 20, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      font-size: 0.8rem;
+      max-width: 260px;
+      z-index: 20;
+      display: none;
+      color: #f5f5f5;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .tooltip strong { color: var(--accent-solar); font-weight: 600; }
+    .tooltip-row { margin-top: 0.2rem; }
+    .tooltip-label { opacity: 0.7; }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header (static) -->
+  <header>
+    <h1 id="wheelTitle">Seasonal Wheel</h1>
+    <p id="wheelSubtitle">Location · Date Range · Solar & Lunar Rhythm</p>
+  </header>
+
+  <main>
+    <div class="canvas-wrapper">
+      <svg id="calendarSvg" viewBox="-200 -200 400 400" aria-labelledby="title desc" role="img">
+        <title id="title">Seasonal radial calendar</title>
+        <desc id="desc">A radial solar and lunar calendar rendered dynamically.</desc>
+
+        <!-- Static cosmic gradient -->
+        <defs>
+          <linearGradient id="seasonBand" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%"   stop-color="#071226" />
+            <stop offset="50%"  stop-color="#0d1b2a" />
+            <stop offset="100%" stop-color="#f0e6c8" />
+          </linearGradient>
+        </defs>
+
+        <!-- Layers (engine will populate these) -->
+        <g id="periodShading"></g>
+        <g id="seasonalHalo"></g>
+        <g id="illuminationArcs"></g>
+        <g id="sunArcs"></g>
+        <g id="moonArcs"></g>
+        <g id="sunriseSunsetLines"></g>
+        <g id="moonriseMoonsetDots"></g>
+        <g id="moonGlyphs"></g>
+        <g id="markers"></g>
+
+        <!-- Center panel (engine updates content) -->
+        <foreignObject id="centerPanel"
+                       x="-110" y="-80"
+                       width="220" height="160">
+          <div class="center-panel" id="centerPanelContent">
+            Loading…
+          </div>
+        </foreignObject>
+
+      </svg>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- Engine -->
+  <script src="../assets/js/wheel-engine.js"></script>
+
+</body>
+</html>

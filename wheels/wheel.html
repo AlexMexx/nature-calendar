@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nature Calendar · Seasonal Wheel</title>
+
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/wheel.css">  
+</head>
+<body>
+
+  <header>
+    <h1 id="wheelTitle">Seasonal Wheel</h1>
+    <div id="wheelSubtitle" class="subtitle">–</div>
+  </header>
+
+  <main>
+    <div class="wheel-container">
+      <svg id="calendarSvg" viewBox="-220 -220 440 440">
+        <g id="periodShading"></g>
+        <g id="seasonalHalo"></g>
+        <g id="sunArcs"></g>
+        <g id="moonArcs"></g>
+        <g id="moonGlyphs"></g>
+        <g id="moonriseMoonsetDots"></g>
+        <g id="markers"></g>
+      </svg>
+
+      <div class="center-panel">
+        <div id="centerPanelContent"></div>
+      </div>
+    </div>
+
+    <div id="tooltip" class="tooltip" style="display:none;"></div>
+  </main>
+
+  <script src="../assets/js/wheel-engine.js"></script>
+</body>
+</html>

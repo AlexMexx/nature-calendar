@@ -1,0 +1,98 @@
+/* Full-page background uses your seasonal gradient */
+body {
+  background: linear-gradient(
+    to bottom,
+    var(--bg-start),
+    var(--bg-mid),
+    var(--bg-end)
+  );
+  color: var(--fg);
+  font-family: var(--font-main);
+  margin: 0;
+  padding: 0;
+}
+
+/* Header styling */
+header {
+  text-align: center;
+  margin-top: 1.6rem;
+}
+
+header h1 {
+  color: var(--fg);
+  margin-bottom: 0.2rem;
+}
+
+.subtitle {
+  color: var(--fg);
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+/* Year wheel container */
+.year-wheel-container {
+  position: relative;
+  width: 720px;
+  height: 720px;
+  margin: 2rem auto;
+}
+
+/* Canvas fills container */
+#yearWheelCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Seasonal overlay SVG sits on top of canvas, same center */
+.season-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* seasonal wheel handles events via SVG elements */
+}
+
+/* Center panel uses your existing theme style */
+.center-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 180px;
+  text-align: center;
+  background: rgba(5, 8, 20, 0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  padding: 0.6rem;
+  color: var(--fg);
+  line-height: 1.35;
+}
+
+.center-title {
+  color: var(--accent-solar);
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+/* Tooltip (shared with seasonal wheel) */
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: rgba(5, 8, 20, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8rem;
+  max-width: 260px;
+  z-index: 20;
+  display: none;
+  color: #f5f5f5;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.tooltip strong { color: var(--accent-solar); font-weight: 600; }
+.tooltip-row { margin-top: 0.2rem; }
+.tooltip-label { opacity: 0.7; }

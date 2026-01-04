@@ -1,0 +1,58 @@
+[
+  {
+    "pointer": "winter-solstice",
+    "name": "Winter Solstice → Imbolc",
+    "start": "2025-12-21",
+    "end": "2026-02-01",
+    "location": "Warsaw"
+  },
+  {
+    "pointer": "imbolc",
+    "name": "Imbolc → Spring Equinox",
+    "start": "2026-02-02",
+    "end": "2026-03-19",
+    "location": "Warsaw"
+  },
+  {
+    "pointer": "spring-equinox",
+    "name": "Spring Equinox → Beltane",
+    "start": "2026-03-20",
+    "end": "2026-04-30",
+    "location": "Warsaw"
+  },
+  {
+    "pointer": "beltane",
+    "name": "Beltane → Summer Solstice",
+    "start": "2026-05-01",
+    "end": "2026-06-20",
+    "location": "Warsaw"
+  },
+  {
+    "pointer": "summer-solstice",
+    "name": "Summer Solstice → Lughnasadh",
+    "start": "2026-06-21",
+    "end": "2026-08-01",
+    "location": "Warsaw"
+  },
+  {
+    "pointer": "lughnasadh",
+    "name": "Lughnasadh → Autumn Equinox",
+    "start": "2026-08-02",
+    "end": "2026-09-22",
+    "location": "Warsaw"
+  },
+  {
+    "pointer": "autumn-equinox",
+    "name": "Autumn Equinox → Samhain",
+    "start": "2026-09-23",
+    "end": "2026-10-31",
+    "location": "Warsaw"
+  },
+  {
+    "pointer": "samhain",
+    "name": "Samhain → Winter Solstice",
+    "start": "2026-11-01",
+    "end": "2026-12-20",
+    "location": "Warsaw"
+  }
+]

@@ -1,0 +1,162 @@
+/* ---------------------------------------------------------
+   GLOBAL COLOR VARIABLES
+   These define the symbolic language of the Seasonal OS.
+--------------------------------------------------------- */
+
+:root {
+  /* Text + foreground */
+  --fg: #f5f5f5;
+
+  /* Cosmic tint (set dynamically by engine) */
+  --wheel-tint: #1b263b;
+  --wheel-tint-strength: 0.3;
+
+  /* Accent colors */
+  --accent-solar: #ffd166;
+  --accent-lunar: #9f7bff;
+
+  /* Marker colors */
+  --marker-solar: var(--accent-solar);
+  --marker-lunar: var(--accent-lunar);
+  --marker-neutral: #cccccc;
+
+  /* Typography */
+  --font-main: system-ui, sans-serif;
+
+  /* Seasonal background defaults (fallback) */
+  --bg-start: #1a2740;
+  --bg-mid:   #050814;
+  --bg-end:   #02030a;
+}
+body {
+  background: linear-gradient(to bottom, var(--bg-start), var(--bg-mid), var(--bg-end));
+  color: var(--fg);
+  font-family: var(--font-main);
+}
+
+/* ---------------------------------------------------------
+   SEASONAL BACKGROUNDS (engine sets data-season)
+--------------------------------------------------------- */
+
+:root[data-season="winter-solstice"] {
+  --season-color: #1a2740;
+}
+
+:root[data-season="imbolc"] {
+  --season-color: #2a2f1f;
+}
+
+:root[data-season="spring-equinox"] {
+  --season-color: #1f3a2e;
+}
+
+:root[data-season="beltane"] {
+  --season-color: #3a2f1f;
+}
+
+:root[data-season="summer-solstice"] {
+  --season-color: #402a1a;
+}
+
+:root[data-season="lughnasadh"] {
+  --season-color: #3f1f0f;
+}
+
+:root[data-season="autumn-equinox"] {
+  --season-color: #2f1f3a;
+}
+
+:root[data-season="samhain"] {
+  --season-color: #1f1f2f;
+}
+
+
+/* ---------------------------------------------------------
+   WHEEL TINT (illumination-driven)
+--------------------------------------------------------- */
+
+.wheel-container,
+#calendarSvg {
+  filter: brightness(calc(0.7 + var(--wheel-tint-strength)));
+  color: var(--wheel-tint);
+}
+
+/* ---------------------------------------------------------
+   MARKERS + GLYPHS
+--------------------------------------------------------- */
+
+.marker-dot {
+  fill: var(--marker-neutral);
+  stroke: rgba(0,0,0,0.6);
+  stroke-width: 0.6;
+}
+
+.marker-dot.solar {
+  fill: var(--marker-solar);
+  box-shadow: 0 0 6px rgba(255,209,102,0.7);
+}
+
+.marker-dot.lunar {
+  fill: var(--marker-lunar);
+  box-shadow: 0 0 6px rgba(159,123,255,0.7);
+}
+
+text {
+  font-family: var(--font-main);
+}
+
+/* ---------------------------------------------------------
+   CENTER PANEL (inside the wheel)
+--------------------------------------------------------- */
+
+.center-panel {
+  background: rgba(5, 8, 20, 0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  backdrop-filter: blur(6px);
+  padding: 0.6rem;
+  color: var(--fg);
+  line-height: 1.35;
+}
+
+.center-panel strong {
+  color: var(--accent-solar);
+  font-size: 1rem;
+}
+
+/* ---------------------------------------------------------
+   TOOLTIP (engine-controlled)
+--------------------------------------------------------- */
+
+.tooltip {
+  background: rgba(5, 8, 20, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.8rem;
+  color: #f5f5f5;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.tooltip strong {
+  color: var(--accent-solar);
+}
+
+.tooltip-label {
+  opacity: 0.7;
+}
+
+/* ---------------------------------------------------------
+   ANIMATIONS
+--------------------------------------------------------- */
+
+@keyframes pulse {
+  0%   { r: 5;   opacity: 1; }
+  50%  { r: 8;   opacity: 0.6; }
+  100% { r: 5;   opacity: 1; }
+}
+
+.today-pulse {
+  animation: pulse 2.4s ease-in-out infinite;
+}
